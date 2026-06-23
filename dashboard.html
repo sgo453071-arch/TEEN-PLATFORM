@@ -6,6 +6,7 @@
   <title>Student Helpline Dashboard 📊 - Teens Helpline</title>
   <link rel="stylesheet" href="dashboard.css">
   <link rel="stylesheet" href="clubs.css">
+  <link rel="stylesheet" href="mood.css">
 </head>
 <body>
 
@@ -44,6 +45,7 @@
           <a href="#doubt-solver" class="nav-item" onclick="switchSection('doubt-solver')">🚀 Doubt Solver</a>
           <a href="#directory" class="nav-item" onclick="switchSection('directory')">📞 Help Hotlines</a>
           <a href="#clubs" class="nav-item" onclick="switchSection('clubs')">👥 Community Clubs</a>
+          <a href="#mood" class="nav-item" onclick="switchSection('mood')">🧠 Mood Check-In</a>
           <a href="impact.html" class="nav-item">🌟 Mentor Spotlight</a>
         </nav>
       </div>
@@ -438,6 +440,64 @@
 
       </section><!-- /clubs-section -->
 
+      <!-- =====================================================
+           SECTION: MOOD CHECK-IN
+      ===================================================== -->
+      <section id="mood-section" class="section-pane">
+
+        <!-- HERO: Heading + Cartoon -->
+        <div class="mood-hero">
+          <div class="mood-hero-text">
+            <div class="mood-eyebrow">🧠 Daily Wellness</div>
+            <h2 class="mood-heading">How Are You Feeling <span>Today?</span></h2>
+            <p class="mood-subtext">Check in with yourself every day. Awareness is the first step to feeling better. Your mood is safe here. 💙</p>
+          </div>
+          <div class="mood-cartoon-wrap">
+            <div class="cartoon-bubble">😊</div>
+            <div class="cartoon-bubble">💛</div>
+            <div class="cartoon-bubble">🌟</div>
+            <img
+              src="assets/mood_cartoons.png"
+              alt="Doraemon and friends cheering you on!"
+              class="mood-cartoon"
+              onerror="this.style.display='none'"
+            >
+          </div>
+        </div>
+
+        <!-- STATUS BAR -->
+        <div class="mood-status-bar">
+          <div class="mood-streak-item">🔥 <span>Streak:</span> <span class="highlight" id="mood-streak-count">0</span> <span>days</span></div>
+          <div class="divider"></div>
+          <div class="mood-streak-item">📅 <span>Today:</span> <span class="highlight" id="mood-today-label">Not checked in yet</span></div>
+          <div class="divider"></div>
+          <div class="mood-streak-item">⭐ <span>Mood Karma:</span> <span class="highlight">+5 per check-in</span></div>
+          <div class="mood-recorded-badge" id="mood-recorded-badge"></div>
+        </div>
+
+        <!-- MOOD CARDS -->
+        <div class="mood-cards-grid" id="mood-cards-grid" role="group" aria-label="Select your mood">
+          <!-- Populated by mood.js -->
+        </div>
+
+        <!-- RESPONSE PANEL -->
+        <div class="mood-response-panel" id="mood-response-panel" role="region" aria-live="polite">
+          <!-- Populated by mood.js on selection -->
+        </div>
+
+        <!-- WEEK HISTORY STRIP -->
+        <div class="mood-week-strip">
+          <div class="mood-week-header">
+            <span class="mood-week-title">📅 Your Mood This Week</span>
+            <span style="font-size:12px;color:var(--text-grey);font-weight:600;">Last 7 days</span>
+          </div>
+          <div class="mood-week-dots" id="mood-week-dots" style="display:flex;gap:10px;">
+            <!-- Populated by mood.js -->
+          </div>
+        </div>
+
+      </section><!-- /mood-section -->
+
     </main>
   </div>
 
@@ -496,9 +556,11 @@
       </div>
 
     </div>
-  </div>
+
+    </div>
 
   <script src="dashboard.js"></script>
   <script src="clubs.js"></script>
+  <script src="mood.js"></script>
 </body>
 </html>
