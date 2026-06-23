@@ -20,7 +20,8 @@
         <li><a href="#quick-login">Book Session</a></li>
         <li><a href="impact.html">🌟 Mentors</a></li>
       </ul>
-      <div class="nav-actions">
+      <div class="nav-actions" id="nav-actions">
+        <!-- Populated by initNavUser() -->
         <button class="btn btn-outline-orange" id="nav-dashboard-btn">Enter Dashboard</button>
       </div>
     </div>
@@ -312,5 +313,69 @@
   </footer>
 
   <script src="script.js"></script>
+  <script>
+    // Populate nav: logged-in users see their avatar + logout
+    // Guests see a normal nav with a smart dashboard button
+    function initNavUser() {
+      try {
+        var session = JSON.parse(localStorage.getItem('ts_session') || '{}');
+        var actions = document.getElementById('nav-actions');
+        if (!actions) return;
+
+        if (session.loggedIn) {
+          // Logged in: show avatar chip + dashboard btn + logout
+          var users = JSON.parse(localStorage.getItem('ts_users') || '[]');
+          var user  = users.find(function(u){ return u.name.toLowerCase() === session.name.toLowerCase(); });
+          var avatar = user ? user.avatar : '🦊';
+          var name   = user ? user.name   : session.name;
+          actions.innerHTML = [
+            '<div style="display:flex;align-items:center;gap:12px;">',
+              '<div style="display:flex;align-items:center;gap:8px;background:var(--apricot-muted);border:1.5px solid rgba(255,122,48,0.2);border-radius:100px;padding:6px 14px 6px 8px;">',
+                '<span style="font-size:20px;">',avatar,'</span>',
+                '<span style="font-size:14px;font-weight:700;color:var(--text-charcoal);">',name,'</span>',
+              '</div>',
+              '<button class="btn btn-outline-orange" onclick="window.location.href=\'dashboard.html\'">Dashboard</button>',
+              '<button onclick="doLogout()" style="padding:8px 14px;border-radius:10px;background:rgba(239,68,68,0.06);border:1.5px solid rgba(239,68,68,0.2);color:#EF4444;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">Sign Out</button>',
+            '</div>'
+          ].join('');
+        } else {
+          // Guest: show Login + Join buttons that go to auth.html
+          actions.innerHTML = [
+            '<div style="display:flex;align-items:center;gap:10px;">',
+              '<button class="btn btn-secondary" onclick="window.location.href=\'auth.html\'">Sign In</button>',
+              '<button class="btn btn-primary" onclick="window.location.href=\'auth.html\'">Join Free 🚀</button>',
+            '</div>'
+          ].join('');
+        }
+      } catch(e) {}
+    }
+
+    // Smart dashboard button in hero section
+    function initDashboardBtn() {
+      var btn = document.getElementById('nav-dashboard-btn');
+      if (!btn) return;
+      try {
+        var session = JSON.parse(localStorage.getItem('ts_session') || '{}');
+        if (session.loggedIn) {
+          btn.textContent = 'My Dashboard →';
+          btn.onclick = function(){ window.location.href = 'dashboard.html'; };
+        } else {
+          btn.textContent = 'Enter Dashboard';
+          btn.onclick = function(){ window.location.href = 'auth.html'; };
+        }
+      } catch(e) {
+        btn.onclick = function(){ window.location.href = 'auth.html'; };
+      }
+    }
+
+    function doLogout() {
+      localStorage.setItem('ts_session', JSON.stringify({loggedIn:false}));
+      location.reload();
+    }
+    document.addEventListener('DOMContentLoaded', function(){
+      initNavUser();
+      initDashboardBtn();
+    });
+  </script>
 </body>
 </html>

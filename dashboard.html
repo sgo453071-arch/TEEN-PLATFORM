@@ -7,6 +7,15 @@
   <link rel="stylesheet" href="dashboard.css">
   <link rel="stylesheet" href="clubs.css">
   <link rel="stylesheet" href="mood.css">
+  <script>
+    // Auth Guard — redirect to auth.html if not logged in
+    (function() {
+      try {
+        var s = JSON.parse(localStorage.getItem('ts_session') || '{}');
+        if (!s.loggedIn) { window.location.href = 'auth.html'; }
+      } catch(e) { window.location.href = 'auth.html'; }
+    })();
+  </script>
 </head>
 <body>
 
@@ -50,7 +59,16 @@
         </nav>
       </div>
       <div class="sidebar-footer">
+        <!-- User chip — populated by JS -->
+        <div id="sidebar-user-chip" style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:rgba(255,122,48,0.08);border:1px solid rgba(255,122,48,0.15);margin-bottom:8px;">
+          <span id="sb-avatar" style="font-size:24px;">🦊</span>
+          <div style="overflow:hidden;">
+            <div id="sb-name" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Teen Explorer</div>
+            <div id="sb-age" style="font-size:11px;opacity:0.6;">Loading...</div>
+          </div>
+        </div>
         <a href="index.html" class="nav-item back-home">🏠 Back to Home</a>
+        <button onclick="doLogout()" class="nav-item back-home" style="width:100%;text-align:left;color:#EF4444;background:none;border:none;cursor:pointer;font-family:inherit;font-size:inherit;padding:10px 16px;border-radius:10px;">🚪 Sign Out</button>
       </div>
     </aside>
 
@@ -562,5 +580,54 @@
   <script src="dashboard.js"></script>
   <script src="clubs.js"></script>
   <script src="mood.js"></script>
+  <script>
+    // Initialize dashboard with real user data from auth
+    function initDashboardUser() {
+      try {
+        var session = JSON.parse(localStorage.getItem('ts_session') || '{}');
+        if (!session.loggedIn) return;
+        var users = JSON.parse(localStorage.getItem('ts_users') || '[]');
+        var user  = users.find(function(u){ return u.name.toLowerCase() === session.name.toLowerCase(); });
+        if (!user) return;
+
+        // Update welcome heading
+        var welcome = document.getElementById('welcome-message');
+        if (welcome) welcome.textContent = 'Welcome back, ' + user.avatar + ' ' + user.name + '! ✨';
+
+        // Update sidebar chip
+        var sbAvatar = document.getElementById('sb-avatar');
+        var sbName   = document.getElementById('sb-name');
+        var sbAge    = document.getElementById('sb-age');
+        if (sbAvatar) sbAvatar.textContent = user.avatar || '🦊';
+        if (sbName)   sbName.textContent   = user.name;
+        if (sbAge)    sbAge.textContent     = 'Age ' + user.age + ' • Member since ' + new Date(user.joinDate).getFullYear();
+
+        // Update top profile card
+        var avatarBadge = document.getElementById('user-avatar-badge');
+        var displayName = document.getElementById('user-display-name');
+        if (avatarBadge) avatarBadge.textContent = user.avatar || '🦊';
+        if (displayName) displayName.textContent = user.name;
+
+        // Show daily quote as sub-header
+        var subHeader = document.querySelector('.dashboard-header > .welcome-text > p');
+        if (subHeader) {
+          var quotes = [
+            'Believe in yourself. You are stronger than you think. 💪',
+            'Every day is a new chance to grow a little more. 🌱',
+            'You\'ve survived 100% of your hard days. Keep going. 🦣',
+            'Small steps every day lead to big changes. 🐾',
+            'Your uniqueness is your superpower. 🦄',
+          ];
+          var dayQuote = quotes[new Date().getDay() % quotes.length];
+          subHeader.textContent = '“' + dayQuote + '”';
+        }
+      } catch(e) { console.warn('Dashboard user init error:', e); }
+    }
+    function doLogout() {
+      localStorage.setItem('ts_session', JSON.stringify({loggedIn:false}));
+      window.location.href = 'auth.html';
+    }
+    document.addEventListener('DOMContentLoaded', initDashboardUser);
+  </script>
 </body>
 </html>

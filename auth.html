@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeenSphere 🧡 — Join Your Safe Space</title>
+  <meta name="description" content="Create your account or sign in to TeenSphere — the safe digital space for teens aged 12–19.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+  <!-- ── SOFT BACKGROUND ORBS ───────────────────────────── -->
+  <div class="auth-bg">
+    <div class="auth-bg-orb orb-1"></div>
+    <div class="auth-bg-orb orb-2"></div>
+    <div class="auth-bg-orb orb-3"></div>
+  </div>
+
+  <!-- ── CONFETTI CANVAS ────────────────────────────────── -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ── STICKY TOPBAR (same as main site style) ─────────── -->
+  <header class="auth-topbar">
+    <div class="auth-topbar-logo">
+      Teens Helpline <span>🧡</span>
+    </div>
+    <div class="auth-topbar-actions">
+      <button class="btn-auth-outline" style="padding:10px 20px;font-size:14px;" onclick="showScreen('login')">Sign In</button>
+      <button class="btn-auth-orange"  style="padding:10px 20px;font-size:14px;" onclick="showScreen('signup')">Create Account</button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════
+       AUTH ROOT
+  ══════════════════════════════════════════════════════ -->
+  <div class="auth-root" id="auth-root">
+
+    <!-- ── SCREEN 1: WELCOME ──────────────────────────── -->
+    <div class="auth-screen" id="screen-welcome">
+      <div class="welcome-layout">
+
+        <!-- LEFT: Text & CTAs -->
+        <div class="welcome-left">
+          <div class="welcome-badge">
+            <span class="dot"></span>
+            142 Teens Online Now
+          </div>
+
+          <h1>Your <span>Safe Space</span><br>Online. 🌟</h1>
+          <p>Anonymous peer support, mood tracking, career guidance and mental health tools — designed exclusively for teens aged <strong>12–19</strong>. No adults, no judgment, completely free.</p>
+
+          <div class="trust-row">
+            <div class="trust-chip"><span>🔒</span> 100% Private</div>
+            <div class="trust-chip"><span>💙</span> Peer Support</div>
+            <div class="trust-chip"><span>🎯</span> Teens Only</div>
+            <div class="trust-chip"><span>✨</span> Free Forever</div>
+          </div>
+
+          <div class="welcome-ctas">
+            <button class="btn-auth-orange" onclick="showScreen('signup')">
+              ✨ Create My Account — It's Free
+            </button>
+            <button class="btn-auth-outline" onclick="showScreen('login')">
+              👋 I Already Have an Account
+            </button>
+          </div>
+
+          <p class="welcome-note">By joining, you confirm you are between 12–19 years old.</p>
+        </div>
+
+        <!-- RIGHT: BuddyFox mascot card -->
+        <div class="welcome-right">
+          <div class="mascot-card">
+            <div class="mascot-card-badge">Meet Your Mascot Friends! 🎉</div>
+
+            <div class="speech-bubble" id="welcome-bubble">
+              Hi! I'm <strong>BuddyFox</strong> 🦊<br>
+              I'll guide you every step of the way!
+            </div>
+
+            <div class="mascot-wrap">
+              <img src="assets/mascot_buddyfox.png" alt="BuddyFox" class="mascot-main-img"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="mascot-emoji-fb">🦊</div>
+            </div>
+            <div class="mascot-shadow-dot"></div>
+
+            <p style="font-size:13px;font-weight:700;color:var(--text-grey);margin-bottom:14px;">Your Mascot Support Crew</p>
+            <div class="mascot-crew">
+              <div class="crew-item">
+                <div class="crew-emoji-btn" title="ZenPanda — Calm Support">🐼</div>
+                <div class="crew-label">ZenPanda</div>
+              </div>
+              <div class="crew-item">
+                <div class="crew-emoji-btn" title="RocketKid — Motivation">🚀</div>
+                <div class="crew-label">RocketKid</div>
+              </div>
+              <div class="crew-item">
+                <div class="crew-emoji-btn" title="WiseOwl — Study Guide">🦉</div>
+                <div class="crew-label">WiseOwl</div>
+              </div>
+              <div class="crew-item">
+                <div class="crew-emoji-btn" title="HappyCloud — Positivity">☁️</div>
+                <div class="crew-label">HappyCloud</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating stat pills -->
+          <div class="float-stat fs-1"><span>😊</span> Mood Tracker</div>
+          <div class="float-stat fs-2"><span>🏆</span> Achievements</div>
+          <div class="float-stat fs-3"><span>📚</span> Study Tips</div>
+        </div>
+
+      </div>
+    </div><!-- /screen-welcome -->
+
+
+    <!-- ── SCREEN 2: SIGN UP ───────────────────────────── -->
+    <div class="auth-screen hidden" id="screen-signup">
+      <div class="auth-form-layout">
+
+        <!-- LEFT: BuddyFox panel -->
+        <div class="form-mascot-panel">
+          <div class="speech-bubble" id="signup-bubble">
+            Fill in your details 📝<br>I'll keep everything safe!
+          </div>
+          <div class="fmp-mascot">
+            <img src="assets/mascot_buddyfox.png" alt="BuddyFox" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="fmp-mascot-emoji">🦊</div>
+          </div>
+          <div class="fmp-name">BuddyFox</div>
+          <div class="fmp-role">Your Registration Guide</div>
+          <div class="fmp-perks">
+            <div class="fmp-perk">✅ 100% Anonymous</div>
+            <div class="fmp-perk">✅ No email needed</div>
+            <div class="fmp-perk">✅ Data stays on device</div>
+            <div class="fmp-perk">✅ Delete anytime</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Signup form card -->
+        <div class="auth-card">
+          <div class="auth-card-nav">
+            <button class="btn-back-auth" onclick="showScreen('welcome')">← Back</button>
+            <div class="step-pills">
+              <div class="step-pill active" id="pill-1"></div>
+              <div class="step-pill idle"   id="pill-2"></div>
+              <div class="step-pill idle"   id="pill-3"></div>
+            </div>
+          </div>
+
+          <div class="auth-card-header">
+            <h2>Create Account ✨</h2>
+            <p>Join thousands of teens on Teens Helpline</p>
+          </div>
+
+          <!-- Avatar picker -->
+          <div class="avatar-picker">
+            <div class="avatar-label">Choose your avatar</div>
+            <div class="avatar-grid" id="avatar-grid"><!-- filled by JS --></div>
+          </div>
+
+          <!-- Form -->
+          <form id="signup-form" novalidate>
+            <div class="field-group">
+
+              <!-- Name -->
+              <div>
+                <div class="field-wrap" id="wrap-su-name">
+                  <span class="field-icon">👤</span>
+                  <input type="text" id="su-name" placeholder="Your full name" autocomplete="off" maxlength="40">
+                </div>
+                <div class="field-error-msg" id="err-su-name"></div>
+              </div>
+
+              <!-- Age -->
+              <div>
+                <div class="field-wrap" id="wrap-su-age">
+                  <span class="field-icon">🎂</span>
+                  <input type="number" id="su-age" placeholder="Your age (must be 12–19)" min="12" max="19">
+                </div>
+                <div class="field-error-msg" id="err-su-age"></div>
+              </div>
+
+              <!-- Password -->
+              <div>
+                <div class="field-wrap" id="wrap-su-pw">
+                  <span class="field-icon">🔑</span>
+                  <input type="password" id="su-password" placeholder="Create a secret key (password)" maxlength="50">
+                  <button type="button" class="toggle-pw-btn" onclick="togglePw('su-password',this)">👁️</button>
+                </div>
+                <div class="field-error-msg" id="err-su-pw"></div>
+              </div>
+
+              <!-- Confirm -->
+              <div>
+                <div class="field-wrap" id="wrap-su-confirm">
+                  <span class="field-icon">🔒</span>
+                  <input type="password" id="su-confirm" placeholder="Confirm your secret key" maxlength="50">
+                  <button type="button" class="toggle-pw-btn" onclick="togglePw('su-confirm',this)">👁️</button>
+                </div>
+                <div class="field-error-msg" id="err-su-confirm"></div>
+              </div>
+
+            </div><!-- /field-group -->
+
+            <!-- Password strength -->
+            <div class="pw-strength">
+              <div class="pw-bar-track"><div class="pw-bar-fill" id="pw-fill"></div></div>
+              <span class="pw-label" id="pw-label">Enter a password</span>
+            </div>
+
+            <!-- Global error -->
+            <div class="global-error" id="signup-global-err"></div>
+
+            <!-- Submit -->
+            <button type="button" class="btn-submit" id="signup-btn" onclick="handleSignup(event)">
+              <span class="btn-submit-text">Create My Account 🚀</span>
+              <div class="submit-spinner"></div>
+            </button>
+          </form>
+
+          <div class="switch-link">
+            Already have an account? <button onclick="showScreen('login')">Sign In →</button>
+          </div>
+        </div><!-- /auth-card -->
+
+      </div>
+    </div><!-- /screen-signup -->
+
+
+    <!-- ── SCREEN 3: LOGIN ─────────────────────────────── -->
+    <div class="auth-screen hidden" id="screen-login">
+      <div class="auth-form-layout">
+
+        <!-- LEFT: ZenPanda panel -->
+        <div class="form-mascot-panel">
+          <div class="speech-bubble" id="login-bubble">
+            Welcome back! 🎉<br>Ready to pick up where you left off?
+          </div>
+          <div class="fmp-mascot">
+            <div class="fmp-mascot-emoji" style="display:flex;font-size:70px;">🐼</div>
+          </div>
+          <div class="fmp-name">ZenPanda</div>
+          <div class="fmp-role">Calm Support Companion</div>
+          <div class="fmp-perks">
+            <div class="fmp-perk">🧘 Stress-free login</div>
+            <div class="fmp-perk">🔐 Secure & local</div>
+            <div class="fmp-perk">💛 Your progress waits</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Login form card -->
+        <div class="auth-card">
+          <div class="auth-card-nav">
+            <button class="btn-back-auth" onclick="showScreen('welcome')">← Back</button>
+          </div>
+
+          <div class="auth-card-header">
+            <h2>Welcome Back 👋</h2>
+            <p>Enter your details to continue your journey</p>
+          </div>
+
+          <form id="login-form" novalidate>
+            <div class="field-group">
+
+              <!-- Name -->
+              <div>
+                <div class="field-wrap" id="wrap-li-name">
+                  <span class="field-icon">👤</span>
+                  <input type="text" id="li-name" placeholder="Your name" autocomplete="off">
+                </div>
+                <div class="field-error-msg" id="err-li-name"></div>
+              </div>
+
+              <!-- Password -->
+              <div>
+                <div class="field-wrap" id="wrap-li-pw">
+                  <span class="field-icon">🔑</span>
+                  <input type="password" id="li-password" placeholder="Your secret key">
+                  <button type="button" class="toggle-pw-btn" onclick="togglePw('li-password',this)">👁️</button>
+                </div>
+                <div class="field-error-msg" id="err-li-pw"></div>
+              </div>
+
+            </div>
+
+            <!-- Remember me -->
+            <div class="remember-row">
+              <label class="check-label">
+                <input type="checkbox" id="remember-me">
+                <span class="custom-check"></span>
+                Remember me on this device
+              </label>
+            </div>
+
+            <!-- Global error -->
+            <div class="global-error" id="login-global-err"></div>
+
+            <!-- Submit -->
+            <button type="button" class="btn-submit" id="login-btn" onclick="handleLogin(event)">
+              <span class="btn-submit-text">Sign In 🚀</span>
+              <div class="submit-spinner"></div>
+            </button>
+          </form>
+
+          <div class="switch-link">
+            New to Teens Helpline? <button onclick="showScreen('signup')">Create Account →</button>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /screen-login -->
+
+
+    <!-- ── SCREEN 4: SUCCESS ───────────────────────────── -->
+    <div class="auth-screen hidden" id="screen-success">
+      <div class="success-layout">
+
+        <!-- Mascot celebrating -->
+        <div class="success-mascot-wrap">
+          <img src="assets/mascot_buddyfox.png" alt="BuddyFox celebrating" class="success-mascot-img"
+               onerror="this.style.display='none'">
+        </div>
+
+        <!-- Check icon -->
+        <div class="success-check">✓</div>
+
+        <h1 class="success-title" id="success-title">You're In! <span>🎉</span></h1>
+        <p class="success-sub" id="success-sub">Welcome to Teens Helpline — your safe space is ready.</p>
+
+        <!-- Achievements earned -->
+        <div class="success-achievements" id="success-ach"><!-- JS fills --></div>
+
+        <!-- Redirect bar -->
+        <div style="width:100%;text-align:center;">
+          <div class="countdown-wrap">
+            <div class="countdown-fill" id="countdown-fill"></div>
+          </div>
+          <p class="countdown-msg">
+            Taking you to your dashboard in <strong id="countdown">3</strong>…
+          </p>
+        </div>
+
+        <button class="btn-auth-orange" style="width:100%;margin-top:4px;" onclick="goToDashboard()">
+          Go to Dashboard Now →
+        </button>
+
+        <!-- Crew celebrating -->
+        <div class="crew-celebrate-row">
+          <span class="crew-cel-item" style="animation-delay:0s">🦊</span>
+          <span class="crew-cel-item" style="animation-delay:.15s">🐼</span>
+          <span class="crew-cel-item" style="animation-delay:.3s">🚀</span>
+          <span class="crew-cel-item" style="animation-delay:.45s">🦉</span>
+          <span class="crew-cel-item" style="animation-delay:.6s">☁️</span>
+        </div>
+
+      </div>
+    </div><!-- /screen-success -->
+
+  </div><!-- /auth-root -->
+
+  <!-- Floating toast -->
+  <div class="auth-toast" id="auth-toast"></div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
