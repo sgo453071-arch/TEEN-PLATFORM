@@ -1,0 +1,962 @@
+/* ============================================================
+   CLUBS HUB — clubs.css
+   All Community Clubs styles live here, cleanly separated
+   from dashboard.css
+============================================================ */
+
+/* --- SECTION HEADER --- */
+.clubs-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.clubs-section-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-charcoal);
+  margin-bottom: 6px;
+}
+
+.clubs-section-sub {
+  color: var(--text-grey);
+  font-size: 15px;
+}
+
+/* Stats Bar in Header */
+.clubs-stats-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.clubs-stat-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--card-white);
+  border: 1px solid var(--border-grey);
+  border-radius: 16px;
+  padding: 10px 20px;
+  min-width: 72px;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+}
+
+.clubs-stat-pill.accent {
+  background: var(--apricot-muted);
+  border-color: rgba(255, 122, 48, 0.25);
+}
+
+.clubs-stat-num {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--orange-primary);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.clubs-stat-pill span:last-child {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* --- ACHIEVEMENTS STRIP --- */
+.achievements-strip {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: var(--card-white);
+  border: 1px solid var(--border-grey);
+  border-radius: 20px;
+  padding: 16px 24px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-soft);
+  flex-wrap: wrap;
+}
+
+.achievement-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--apricot-muted);
+  border: 2px solid var(--orange-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: default;
+  position: relative;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(255,122,48,0.08);
+}
+
+.achievement-badge:hover {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.achievement-badge.locked {
+  background: var(--bg-cream);
+  border-color: var(--border-grey);
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+
+.achievement-badge.unlocked {
+  filter: none;
+  opacity: 1;
+  animation: badgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.achievement-badge::after {
+  content: attr(title);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text-charcoal);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.achievement-badge:hover::after {
+  opacity: 1;
+}
+
+/* --- CLUB CARDS GRID --- */
+.club-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.club-card {
+  background: var(--card-white);
+  border: 1.5px solid var(--border-grey);
+  border-radius: 24px;
+  padding: 28px 24px 24px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+              box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+              border-color 0.3s;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Ripple glow layer */
+.club-card-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,122,48,0.07), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.club-card:hover .club-card-glow {
+  opacity: 1;
+}
+
+.club-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(255, 122, 48, 0.25);
+}
+
+.club-card.joined {
+  border-color: var(--orange-primary);
+  background: linear-gradient(160deg, #fff 70%, #FFEFE5);
+}
+
+/* Card Top Row */
+.club-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.club-emoji-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.club-trending-badge {
+  background: var(--apricot-muted);
+  color: var(--orange-primary);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 100px;
+}
+
+.club-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-charcoal);
+  margin: 0;
+}
+
+.club-desc {
+  font-size: 14px;
+  color: var(--text-grey);
+  line-height: 1.55;
+  flex-grow: 1;
+  margin: 0;
+}
+
+.club-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-grey);
+}
+
+.club-online {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4CD964;
+  box-shadow: 0 0 6px #4CD964;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.club-join-btn {
+  width: 100%;
+  padding: 13px;
+  border-radius: 14px;
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--orange-primary);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(255,122,48,0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.club-join-btn:hover {
+  background: var(--orange-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255,122,48,0.28);
+}
+
+.club-join-btn:active {
+  transform: scale(0.97);
+}
+
+/* Ripple effect on button */
+.club-join-btn .ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleAnim 0.6s linear;
+  background-color: rgba(255,255,255,0.35);
+  pointer-events: none;
+}
+
+.club-join-btn.is-joined {
+  background: var(--apricot-muted);
+  color: var(--orange-primary);
+  border: 2px solid var(--orange-primary);
+  box-shadow: none;
+}
+
+.club-join-btn.is-joined:hover {
+  background: var(--orange-primary);
+  color: #fff;
+}
+
+/* Card skeleton loader */
+.club-card.skeleton {
+  pointer-events: none;
+}
+
+.skeleton-line {
+  background: linear-gradient(90deg, var(--bg-cream) 25%, #ede8e3 50%, var(--bg-cream) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 8px;
+}
+
+.skeleton-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, var(--bg-cream) 25%, #ede8e3 50%, var(--bg-cream) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeleton-title {
+  height: 18px;
+  width: 60%;
+}
+
+.skeleton-desc {
+  height: 12px;
+  width: 90%;
+}
+
+.skeleton-desc-2 {
+  height: 12px;
+  width: 70%;
+}
+
+.skeleton-btn {
+  height: 44px;
+  width: 100%;
+  border-radius: 14px;
+}
+
+/* --- LEADERBOARD --- */
+.clubs-leaderboard-section {
+  margin-bottom: 48px;
+}
+
+.clubs-sub-heading {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  color: var(--text-charcoal);
+}
+
+.leaderboard-table {
+  background: var(--card-white);
+  border: 1px solid var(--border-grey);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.lb-header {
+  display: grid;
+  grid-template-columns: 60px 1fr 120px 140px;
+  padding: 14px 24px;
+  background: var(--bg-cream);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-grey);
+}
+
+.lb-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 120px 140px;
+  padding: 16px 24px;
+  align-items: center;
+  border-bottom: 1px solid var(--border-grey);
+  transition: var(--transition);
+  animation: slideIn 0.3s ease-out;
+}
+
+.lb-row:last-child {
+  border-bottom: none;
+}
+
+.lb-row:hover {
+  background: var(--bg-cream);
+}
+
+.lb-row.is-current-user {
+  background: var(--apricot-muted);
+  border-left: 4px solid var(--orange-primary);
+}
+
+.lb-rank {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.lb-rank.gold { color: #FFB300; }
+.lb-rank.silver { color: #9E9E9E; }
+.lb-rank.bronze { color: #A1887F; }
+
+.lb-member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.lb-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--apricot-muted);
+  border: 2px solid var(--orange-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.lb-karma {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--orange-primary);
+}
+
+.lb-contributions {
+  font-size: 13px;
+  color: var(--text-grey);
+  font-weight: 600;
+}
+
+/* --- CLUB ROOM OVERLAY & MODAL --- */
+.club-room-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 45, 45, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 1050;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.club-room-modal {
+  background: var(--card-white);
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.18);
+  animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.club-room-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border-grey);
+  background: var(--card-white);
+  flex-shrink: 0;
+}
+
+.club-room-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.club-room-emoji {
+  font-size: 36px;
+}
+
+.club-room-name {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.club-room-live {
+  font-size: 13px;
+  color: var(--text-grey);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.club-room-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-grey);
+  background: var(--bg-cream);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.club-room-close:hover {
+  background: var(--danger-red);
+  color: #fff;
+  border-color: var(--danger-red);
+}
+
+/* Room Tabs */
+.room-tabs {
+  display: flex;
+  gap: 0;
+  background: var(--bg-cream);
+  border-bottom: 1px solid var(--border-grey);
+  flex-shrink: 0;
+}
+
+.room-tab {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-grey);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+
+.room-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--orange-primary);
+  border-radius: 2px 2px 0 0;
+  transition: width 0.3s;
+}
+
+.room-tab.active {
+  color: var(--orange-primary);
+}
+
+.room-tab.active::after {
+  width: 100%;
+}
+
+/* Room Tab Panes */
+.room-tab-pane {
+  display: none;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.room-tab-pane.active {
+  display: flex;
+}
+
+/* Community Feed */
+.room-feed {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--bg-cream);
+}
+
+.feed-post {
+  background: var(--card-white);
+  border: 1px solid var(--border-grey);
+  border-radius: 16px;
+  padding: 14px 18px;
+  animation: slideIn 0.3s ease-out;
+  position: relative;
+}
+
+.feed-post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.feed-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--apricot-muted);
+  border: 1.5px solid var(--orange-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.feed-username {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.feed-time {
+  font-size: 12px;
+  color: var(--text-grey);
+  margin-left: auto;
+}
+
+.feed-text {
+  font-size: 14px;
+  color: var(--text-charcoal);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.feed-actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.feed-action-btn {
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-grey);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s;
+  padding: 0;
+}
+
+.feed-action-btn:hover {
+  color: var(--orange-primary);
+}
+
+.feed-action-btn.liked {
+  color: #FF3B30;
+}
+
+/* Room Message Input Form */
+.room-message-form {
+  flex-shrink: 0;
+  border-top: 1px solid var(--border-grey);
+  background: var(--card-white);
+  padding: 12px 20px 16px;
+}
+
+.room-emoji-picker {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.room-emoji-picker button {
+  background: var(--bg-cream);
+  border: 1px solid var(--border-grey);
+  border-radius: 10px;
+  font-size: 18px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.room-emoji-picker button:hover {
+  background: var(--apricot-muted);
+  border-color: var(--orange-primary);
+  transform: scale(1.1);
+}
+
+.room-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.room-input-row input {
+  flex-grow: 1;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border-grey);
+  border-radius: 14px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: var(--transition);
+  background: var(--bg-cream);
+}
+
+.room-input-row input:focus {
+  border-color: var(--orange-primary);
+  box-shadow: 0 0 0 3px rgba(255,122,48,0.08);
+  background: #fff;
+}
+
+.room-send-btn {
+  background: var(--orange-primary);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.room-send-btn:hover {
+  background: var(--orange-hover);
+  transform: translateY(-1px);
+}
+
+/* Events Tab */
+.room-events-list {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.event-card {
+  background: var(--card-white);
+  border: 1px solid var(--border-grey);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  transition: var(--transition);
+  box-shadow: var(--shadow-soft);
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.event-info h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.event-meta {
+  font-size: 13px;
+  color: var(--text-grey);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.event-join-btn {
+  padding: 10px 20px;
+  background: var(--apricot-muted);
+  color: var(--orange-primary);
+  border: 1.5px solid var(--orange-primary);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.event-join-btn:hover {
+  background: var(--orange-primary);
+  color: #fff;
+}
+
+.event-join-btn.registered {
+  background: var(--orange-primary);
+  color: #fff;
+  border-color: var(--orange-primary);
+}
+
+/* Challenges Tab */
+.room-challenges-list {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.challenge-card {
+  background: var(--card-white);
+  border: 1px solid var(--border-grey);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+}
+
+.challenge-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.challenge-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.challenge-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.challenge-reward {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--orange-primary);
+  background: var(--apricot-muted);
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+.challenge-desc {
+  font-size: 13px;
+  color: var(--text-grey);
+  margin-bottom: 16px;
+}
+
+.challenge-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.challenge-progress-bar {
+  flex-grow: 1;
+  height: 8px;
+  background: var(--border-grey);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.challenge-progress-fill {
+  height: 100%;
+  background: var(--orange-primary);
+  border-radius: 100px;
+  transition: width 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.challenge-complete-btn {
+  padding: 8px 16px;
+  background: var(--orange-primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.challenge-complete-btn:hover {
+  background: var(--orange-hover);
+}
+
+.challenge-complete-btn.completed {
+  background: #4CD964;
+  pointer-events: none;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes badgePop {
+  0% { transform: scale(0.5) rotate(-20deg); opacity: 0; }
+  70% { transform: scale(1.2) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes modalPop {
+  0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 992px) {
+  .clubs-section-header {
+    flex-direction: column;
+  }
+  .lb-header, .lb-row {
+    grid-template-columns: 50px 1fr 90px 110px;
+  }
+}
+
+@media (max-width: 768px) {
+  .club-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .clubs-stats-bar {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .clubs-stat-pill {
+    flex: 1;
+  }
+  .club-room-modal {
+    max-height: 95vh;
+    border-radius: 20px;
+  }
+  .lb-header, .lb-row {
+    grid-template-columns: 44px 1fr 80px;
+  }
+  .lb-contributions {
+    display: none;
+  }
+  .achievements-strip {
+    gap: 10px;
+    padding: 14px 16px;
+  }
+}

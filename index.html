@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teens Helpline 🧡 - A Safe Space for Teen Support</title>
+  <meta name="description" content="Anonymous peer support, expert career guidance, and mental health tools built specifically for teens. A warm, welcoming, and safe environment.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOPBAR NAVIGATION -->
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="logo">Teens Helpline 🧡</a>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#support-areas">Support Areas</a></li>
+        <li><a href="#peer-chat">Peer Chat</a></li>
+        <li><a href="#quick-login">Book Session</a></li>
+        <li><a href="impact.html">🌟 Mentors</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn-outline-orange" id="nav-dashboard-btn">Enter Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="container hero-wrapper">
+    <div class="hero-text">
+      <div class="badge-tag">
+        <span class="status-dot"></span>
+        <strong>142 Teens Online</strong> &bull; Anonymous Peer Support
+      </div>
+      <h1>A safe space to <span>figure things out.</span></h1>
+      <p>Anonymous peer support, expert career guidance, and mental health tools built specifically for teens. Talk to someone who gets it, completely free and confidentially.</p>
+      <div class="hero-ctas">
+        <a href="#peer-chat" class="btn btn-primary">Get Immediate Help (Anonymous Chat)</a>
+        <a href="#quick-login" class="btn btn-secondary">Explore Dashboard</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-img-container">
+        <img src="assets/hero_illustration.png" alt="Teens talking and supporting each other">
+      </div>
+      <!-- Floating Card 1 -->
+      <div class="floating-card floating-card-1">
+        <div class="avatar-stack">
+          <span style="font-size: 24px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));">🤝</span>
+        </div>
+        <div>
+          <h4>Peer Support</h4>
+          <p>Alex is typing...</p>
+        </div>
+      </div>
+      <!-- Floating Card 2 -->
+      <div class="floating-card floating-card-2">
+        <div class="avatar-stack">
+          <span style="font-size: 24px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));">🌟</span>
+        </div>
+        <div>
+          <h4>Quick Advice</h4>
+          <p>Verified solutions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT CATEGORIES -->
+  <section id="support-areas" style="background-color: var(--card-white); border-top: 1px solid var(--border-grey); border-bottom: 1px solid var(--border-grey);">
+    <div class="container">
+      <div class="section-header">
+        <h2>We are here for you</h2>
+        <p>No matter what you're dealing with, we have dedicated sections and trained peers ready to help you navigate through it.</p>
+      </div>
+      
+      <div class="grid-categories">
+        <!-- Card 1 -->
+        <div class="category-card" onclick="document.getElementById('peer-chat').scrollIntoView(); selectTopic('stress')">
+          <div class="category-icon">🧠</div>
+          <h3>Stress & Anxiety</h3>
+          <p>Find mindfulness exercises, anxiety relief tips, and speak anonymously with peers who understand what you are going through.</p>
+          <div class="card-status">
+            <span class="status-dot"></span>
+            14 Peers Online
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="category-card" onclick="document.getElementById('peer-chat').scrollIntoView(); selectTopic('career')">
+          <div class="category-icon">🎓</div>
+          <h3>Career & Academics</h3>
+          <p>Discover study strategies, roadmap planning, and get friendly guidance from college mentors on college applications and careers.</p>
+          <div class="card-status">
+            <span class="status-dot"></span>
+            8 Advisors Active
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="category-card" onclick="document.getElementById('peer-chat').scrollIntoView(); selectTopic('peer')">
+          <div class="category-icon">👥</div>
+          <h3>Peer Relations</h3>
+          <p>Navigate friendship changes, family dynamics, peer pressure, and self-identity in a judgement-free, safe community circle.</p>
+          <div class="card-status">
+            <span class="status-dot"></span>
+            19 In Chat Rooms
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="category-card" onclick="document.getElementById('peer-chat').scrollIntoView(); selectTopic('doubt')">
+          <div class="category-icon">📚</div>
+          <h3>Doubt Solving</h3>
+          <p>Struggling with a concept? Get quick academic relief, homework advice, and exam prep support from top subject mentors.</p>
+          <div class="card-status">
+            <span class="status-dot"></span>
+            5 Tutors Online
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SIMULATED LIVE CHAT -->
+  <section id="peer-chat" class="container">
+    <div class="chat-section">
+      <div class="chat-grid">
+        <div class="chat-intro">
+          <h2>Talk it out with an AI Peer Advisor</h2>
+          <p>Select a topic to start an instant, secure, and completely anonymous text session. Our Peer Advisor will help guide you through resources, roadmap planners, and support strategies.</p>
+          <div class="chat-points">
+            <div class="chat-point">
+              <span>🔒</span>
+              <p>Fully anonymous. No registration required to chat.</p>
+            </div>
+            <div class="chat-point">
+              <span>⚡</span>
+              <p>Real-time simulated responses with warm support guidance.</p>
+            </div>
+            <div class="chat-point">
+              <span>🎒</span>
+              <p>Tailored specifically for school, life, and stress management.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Widget -->
+        <div class="chat-widget">
+          <!-- Chat Header -->
+          <div class="chat-header">
+            <div class="advisor-info">
+              <div class="advisor-avatar">🦊</div>
+              <div class="advisor-details">
+                <h4 id="advisor-name">Alex (Peer Advisor)</h4>
+                <span><span class="status-dot"></span> Active Now</span>
+              </div>
+            </div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--orange-primary); background-color: var(--apricot-muted); padding: 4px 10px; border-radius: 20px;">Anonymous Mode</div>
+          </div>
+
+          <!-- Topic Selector Area -->
+          <div class="topic-selector-area">
+            <p>Select a Chat Topic:</p>
+            <div class="topic-pills">
+              <button class="topic-pill active" onclick="selectTopic('stress')">🧠 Stress & Anxiety</button>
+              <button class="topic-pill" onclick="selectTopic('career')">🎓 Career Doubts</button>
+              <button class="topic-pill" onclick="selectTopic('peer')">👥 Peer Pressure</button>
+              <button class="topic-pill" onclick="selectTopic('doubt')">📚 Homework Help</button>
+            </div>
+          </div>
+
+          <!-- Chat Messages Scroll Area -->
+          <div class="chat-messages" id="chat-messages-container">
+            <!-- Messages will be injected by JavaScript -->
+            <div class="message-bubble message-received">
+              Hey there! 🧡 I'm Alex. This is a safe space. What's on your mind today? Select a topic above or type a message below to start chatting.
+            </div>
+          </div>
+
+          <!-- Typing Indicator -->
+          <div class="typing-indicator" id="chat-typing-indicator">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <form class="chat-input-bar" id="chat-form" onsubmit="handleChatSubmit(event)">
+            <input type="text" id="chat-input-field" placeholder="Type a supportive message or query..." autocomplete="off">
+            <button type="submit" class="btn-send">🧡</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK LOGIN / PORTAL ACCESS -->
+  <section id="quick-login" class="container">
+    <div class="portal-wrapper">
+      <div class="portal-text">
+        <h2>Enter the Peer Dashboard</h2>
+        <p>Unlock the full power of Teens Helpline. Log in instantly without complicated passwords to book one-on-one sessions, upload academic doubts, and view support groups.</p>
+        
+        <div class="portal-features">
+          <div class="portal-feat">
+            <div class="portal-feat-icon">📅</div>
+            <div class="portal-feat-details">
+              <h4>1-on-1 Sessions</h4>
+              <p>Book stress-relief, counseling, or tuition sessions with top peer guides.</p>
+            </div>
+          </div>
+          <div class="portal-feat">
+            <div class="portal-feat-icon">🚀</div>
+            <div class="portal-feat-details">
+              <h4>Doubt Solver</h4>
+              <p>Upload a screenshot or copy-paste text to receive verified homework roadmaps.</p>
+            </div>
+          </div>
+          <div class="portal-feat">
+            <div class="portal-feat-icon">📞</div>
+            <div class="portal-feat-details">
+              <h4>Helpline Hotline Directory</h4>
+              <p>Direct instant dialer for emergency support and local distress networks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portal Form Card -->
+      <div class="portal-card">
+        <h3>Create Your Nickname</h3>
+        <p>Choose how you want to be seen on the dashboard. Completely secure & saved locally.</p>
+        
+        <form id="portal-login-form" onsubmit="handlePortalLogin(event)">
+          <div class="form-group">
+            <label for="username-input">Teen Username / Nickname</label>
+            <input type="text" id="username-input" placeholder="e.g., HappyCloud99" required minlength="3" maxlength="20">
+          </div>
+          
+          <div class="form-group">
+            <label class="avatar-selection-label">Choose an Avatar</label>
+            <div class="avatar-grid">
+              <div class="avatar-option selected" data-avatar="🦊" onclick="selectAvatar(this)">🦊</div>
+              <div class="avatar-option" data-avatar="🦁" onclick="selectAvatar(this)">🦁</div>
+              <div class="avatar-option" data-avatar="🐼" onclick="selectAvatar(this)">🐼</div>
+              <div class="avatar-option" data-avatar="🐨" onclick="selectAvatar(this)">🐨</div>
+              <div class="avatar-option" data-avatar="🐰" onclick="selectAvatar(this)">🐰</div>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Jump In Instantly 🚀</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENTOR SPOTLIGHT TEASER SECTION -->
+  <section id="mentor-teaser" style="background: var(--card-white); border-top: 1px solid var(--border-grey); border-bottom: 1px solid var(--border-grey); padding: 80px 0;">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+        <!-- Left text -->
+        <div>
+          <div class="badge-tag" style="margin-bottom:20px;">
+            <span>🌟</span> New Feature
+          </div>
+          <h2 style="font-size:42px;font-weight:800;line-height:1.15;margin-bottom:18px;">Real Mentors.<br>Real <span style="color:var(--orange-primary);">Impact.</span></h2>
+          <p style="font-size:17px;color:var(--text-grey);line-height:1.7;margin-bottom:32px;">Explore our Mentor Spotlight &mdash; learn from IIT, AIIMS and BITS students who have already cracked your dream entrance. Plus, see how Teens Helpline is transforming lives across 75+ cities on our interactive India Impact Map.</p>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <a href="impact.html" class="btn btn-primary">🌟 Explore Mentor Spotlight</a>
+            <a href="impact.html#impact-map" class="btn btn-secondary">🗺️ View Impact Map</a>
+          </div>
+        </div>
+        <!-- Right cards preview -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div style="background:var(--apricot-muted);border:1px solid rgba(255,122,48,0.2);border-radius:20px;padding:24px;text-align:center;">
+            <div style="font-size:36px;margin-bottom:8px;">👥</div>
+            <div style="font-size:28px;font-weight:900;color:var(--orange-primary);">1,240+</div>
+            <div style="font-size:13px;color:var(--text-grey);font-weight:600;">Active Mentors</div>
+          </div>
+          <div style="background:var(--card-white);border:1px solid var(--border-grey);border-radius:20px;padding:24px;text-align:center;box-shadow:var(--shadow-soft);">
+            <div style="font-size:36px;margin-bottom:8px;">🇳</div>
+            <div style="font-size:28px;font-weight:900;color:var(--orange-primary);">75+</div>
+            <div style="font-size:13px;color:var(--text-grey);font-weight:600;">Cities Reached</div>
+          </div>
+          <div style="background:var(--card-white);border:1px solid var(--border-grey);border-radius:20px;padding:24px;text-align:center;box-shadow:var(--shadow-soft);">
+            <div style="font-size:36px;margin-bottom:8px;">👥</div>
+            <div style="font-size:28px;font-weight:900;color:var(--orange-primary);">2.48L+</div>
+            <div style="font-size:13px;color:var(--text-grey);font-weight:600;">Students Guided</div>
+          </div>
+          <div style="background:var(--apricot-muted);border:1px solid rgba(255,122,48,0.2);border-radius:20px;padding:24px;text-align:center;">
+            <div style="font-size:36px;margin-bottom:8px;">⭐</div>
+            <div style="font-size:28px;font-weight:900;color:var(--orange-primary);">4.9</div>
+            <div style="font-size:13px;color:var(--text-grey);font-weight:600;">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">Teens Helpline <span>🧡</span></div>
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#support-areas">Support Areas</a></li>
+        <li><a href="#peer-chat">Peer Chat</a></li>
+        <li><a href="#quick-login">Dashboard</a></li>
+        <li><a href="impact.html">🌟 Mentors</a></li>
+      </ul>
+      <p class="footer-text">&copy; 2026 Teens Helpline. Designed with love for peer-to-peer reassurance and academic guidance.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

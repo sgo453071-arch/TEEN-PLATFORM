@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentor Spotlight & Impact India 🗺️ — Teens Helpline</title>
+  <meta name="description" content="Discover inspiring teen mentors across India and see the real-world impact of Teens Helpline across 75+ cities.">
+  <link rel="stylesheet" href="impact.css">
+</head>
+<body>
+
+<!-- ── TOPBAR NAVIGATION ───────────────────────────────────── -->
+<nav class="impact-nav">
+  <div class="impact-nav-inner">
+    <a href="index.html" class="impact-nav-logo">Teens Helpline <span>🧡</span></a>
+    <ul class="impact-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#support-areas">Support</a></li>
+      <li><a href="index.html#peer-chat">Chat</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <button class="btn-nav-cta" onclick="window.location.href='dashboard.html'">Enter Dashboard 🚀</button>
+  </div>
+</nav>
+
+<!-- ── HERO BANNER ──────────────────────────────────────────── -->
+<section class="impact-hero">
+  <div class="hero-tag">
+    <span>🌟</span> India's Premier Teen Mentorship Network
+  </div>
+  <h1>Real Mentors. Real <span>Impact.</span><br>Across India.</h1>
+  <p>Learn from students who have walked the path before you — IIT, AIIMS, BITS and beyond. Their stories, your roadmap.</p>
+  <div class="hero-quick-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num" data-target="1240">0</span>
+      <div class="hero-stat-lbl">Active Mentors</div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num" data-target="248730">0</span>
+      <div class="hero-stat-lbl">Students Guided</div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num" data-target="75">0</span>
+      <div class="hero-stat-lbl">Cities Reached</div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num" data-target="127450">0</span>
+      <div class="hero-stat-lbl">Karma Earned</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MENTOR SPOTLIGHT SECTION ─────────────────────────────── -->
+<section class="impact-section" id="mentor-spotlight">
+
+  <div class="section-eyebrow">🌟 Mentor Spotlight</div>
+  <h2 class="section-heading">Learn from those who walked the path</h2>
+  <p class="section-sub" style="margin-bottom:48px;">Get inspired by outstanding teen volunteers, achievers and peer leaders who guide thousands of students every week.</p>
+
+  <!-- FEATURED MENTOR -->
+  <div class="featured-mentor-card">
+    <div class="featured-badge">⭐ Featured Mentor</div>
+
+    <!-- Left: Avatar & Stats -->
+    <div class="featured-mentor-left">
+      <div class="mentor-avatar-wrap">
+        <img src="assets/shourya_garg.png" alt="Shourya Garg" class="mentor-avatar-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="mentor-avatar-img" style="display:none;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFEFE5,#FFD6BF);font-size:60px;">🦁</div>
+        <div class="mentor-verified-badge">✓</div>
+      </div>
+      <div class="mentor-stat-row">
+        <div class="mentor-stat-item">
+          <span class="mentor-stat-num">120+</span>
+          <div class="mentor-stat-lbl">Hours Volunteered</div>
+        </div>
+        <div class="mentor-stat-item">
+          <span class="mentor-stat-num">300+</span>
+          <div class="mentor-stat-lbl">Students Guided</div>
+        </div>
+        <div class="mentor-stat-item">
+          <span class="mentor-stat-num">4.9</span>
+          <div class="mentor-stat-lbl">Rating</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Info -->
+    <div class="featured-mentor-right">
+      <div class="mentor-name">
+        Shourya Garg
+        <span style="font-size:18px;color:var(--orange-primary);">✓</span>
+      </div>
+      <div class="mentor-inst">
+        🎓 Geeta University &bull; Computer Science &bull; Final Year
+      </div>
+      <p class="mentor-bio">
+        Helping students decode full-stack development, career planning, and community building. From Saharanpur to Geeta University — I know what it takes. Every teen deserves a guide who actually gets the struggle.
+      </p>
+      <div class="mentor-tags">
+        <span class="mentor-tag">💻 Full Stack Dev</span>
+        <span class="mentor-tag">🎯 Career Planning</span>
+        <span class="mentor-tag">🚀 Entrepreneurship</span>
+        <span class="mentor-tag">🧠 Productivity</span>
+      </div>
+      <div class="mentor-rating-row">
+        <span class="stars">★★★★★</span>
+        <span>4.9 / 5.0</span>
+        <span style="color:var(--text-grey);">&bull; 300+ Sessions Conducted &bull; 15+ Projects Built</span>
+      </div>
+      <div class="mentor-action-row">
+        <button class="btn-mentor-primary" onclick="showBookingToast('Shourya Garg')">📅 Book Session</button>
+        <button class="btn-mentor-secondary" onclick="showBookingToast('Shourya Garg','view')">👤 View Profile</button>
+        <button class="btn-mentor-ghost" onclick="showBookingToast('Shourya Garg','question')">💬 Send Question</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY FILTER TABS -->
+  <div class="mentor-filter-wrap">
+    <div class="mentor-filter-tabs" id="mentor-filter-tabs">
+      <button class="filter-tab active" data-filter="all">All Mentors</button>
+      <button class="filter-tab" data-filter="coding">💻 Coding</button>
+      <button class="filter-tab" data-filter="career">🎯 Career</button>
+      <button class="filter-tab" data-filter="academics">📚 Academics</button>
+      <button class="filter-tab" data-filter="speaking">🎤 Public Speaking</button>
+      <button class="filter-tab" data-filter="entrepreneurship">🚀 Entrepreneurship</button>
+      <button class="filter-tab" data-filter="wellness">🧠 Mental Wellness</button>
+    </div>
+  </div>
+
+  <!-- MENTOR CARDS GRID -->
+  <div class="mentor-cards-grid" id="mentor-cards-grid">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- SUCCESS STORIES CAROUSEL -->
+  <div class="section-eyebrow" style="margin-top:0;">💬 Success Stories</div>
+  <h3 style="font-size:28px;font-weight:800;margin-bottom:28px;">Hear it from our students</h3>
+  <div class="stories-carousel-wrap">
+    <div class="stories-track" id="stories-track">
+      <!-- Slides injected by JS -->
+    </div>
+    <div class="carousel-nav" id="carousel-nav">
+      <button class="carousel-arrow" id="prev-story">←</button>
+      <!-- dots injected by JS -->
+      <button class="carousel-arrow" id="next-story">→</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── IMPACT INDIA MAP SECTION ───────────────────────────────── -->
+<section class="map-section" id="impact-map">
+  <div class="map-section-inner">
+
+    <div class="map-header">
+      <div class="section-eyebrow">🧡 Impact Across India</div>
+      <h2 class="section-heading" style="margin-bottom:8px;">A National Youth Movement</h2>
+      <p class="section-sub">Together we are creating a safer, smarter, and stronger future for teens — from Delhi to Kanyakumari.</p>
+    </div>
+
+    <div class="map-layout">
+
+      <!-- LEFT: Impact Stats Panel -->
+      <div class="map-stats-panel">
+        <div class="map-stat-card">
+          <div class="map-stat-icon">👥</div>
+          <span class="map-stat-num" data-target="248730" data-formatted="true">0</span>
+          <div class="map-stat-lbl">Students Helped</div>
+          <div class="map-stat-growth">↑ 18% this month</div>
+        </div>
+        <div class="map-stat-card">
+          <div class="map-stat-icon">💬</div>
+          <span class="map-stat-num" data-target="18560" data-formatted="true">0</span>
+          <div class="map-stat-lbl">Counseling Sessions</div>
+          <div class="map-stat-growth">↑ 22% this month</div>
+        </div>
+        <div class="map-stat-card">
+          <div class="map-stat-icon">📚</div>
+          <span class="map-stat-num" data-target="32890" data-formatted="true">0</span>
+          <div class="map-stat-lbl">Doubts Solved</div>
+          <div class="map-stat-growth">↑ 20% this month</div>
+        </div>
+        <div class="map-stat-card">
+          <div class="map-stat-icon">🏆</div>
+          <span class="map-stat-num" data-target="127450" data-formatted="true">0</span>
+          <div class="map-stat-lbl">Karma Earned</div>
+          <div class="map-stat-growth">↑ 25% this month</div>
+        </div>
+        <div class="map-stat-card">
+          <div class="map-stat-icon">🌍</div>
+          <span class="map-stat-num" data-target="75">0</span>
+          <div class="map-stat-lbl">Cities Reached</div>
+          <div class="map-stat-growth">↑ 5 new this month</div>
+        </div>
+      </div>
+
+      <!-- CENTRE: India SVG Map -->
+      <div class="map-canvas-wrap" id="map-canvas-wrap">
+        <!-- Floating particles -->
+        <div class="map-particle" style="width:60px;height:60px;top:15%;left:20%;animation-delay:0s;"></div>
+        <div class="map-particle" style="width:40px;height:40px;top:60%;left:70%;animation-delay:2s;"></div>
+        <div class="map-particle" style="width:30px;height:30px;top:80%;left:30%;animation-delay:4s;"></div>
+
+        <!-- SVG India Map -->
+        <svg id="india-svg" viewBox="0 0 480 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="mapGlow" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="rgba(255,122,48,0.08)"/>
+              <stop offset="100%" stop-color="rgba(255,122,48,0)"/>
+            </radialGradient>
+            <filter id="pinGlow">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+          </defs>
+
+          <!-- Background glow -->
+          <ellipse cx="240" cy="300" rx="220" ry="230" fill="url(#mapGlow)"/>
+
+          <!-- India mainland outline -->
+          <path class="india-path" d="
+            M 106,48
+            L 122,38 L 148,30 L 172,32 L 198,22 L 218,28
+            L 242,38 L 268,52 L 292,62 L 318,78 L 338,94
+            L 355,112 L 368,128 L 375,144 L 382,158
+            L 395,162 L 410,168 L 428,175 L 440,182
+            L 445,196 L 438,210 L 425,218 L 408,225
+            L 390,232 L 372,240 L 358,252 L 342,262
+            L 326,275 L 312,290 L 298,305 L 285,320
+            L 272,338 L 262,355 L 252,372 L 242,390
+            L 232,408 L 222,426 L 212,444 L 202,460
+            L 192,474 L 185,485 L 178,478
+            L 168,466 L 155,452 L 142,438 L 128,424
+            L 115,410 L 102,394 L 90,378 L 80,360
+            L 70,340 L 62,318 L 55,295 L 50,270
+            L 46,245 L 44,220 L 44,196 L 46,174
+            L 50,154 L 58,136 L 68,118 L 80,102
+            L 94,88 L 108,76 L 112,62
+            Z
+          "/>
+
+          <!-- State dividers (subtle) -->
+          <path d="M 148,30 L 172,32 L 198,80 L 175,120 L 148,100 Z" fill="rgba(255,122,48,0.04)" stroke="rgba(255,122,48,0.08)" stroke-width="0.8"/>
+          <path d="M 80,150 L 150,155 L 148,220 L 80,240 Z" fill="rgba(255,122,48,0.03)" stroke="rgba(255,122,48,0.06)" stroke-width="0.8"/>
+          <path d="M 150,155 L 240,160 L 245,225 L 148,220 Z" fill="rgba(255,122,48,0.04)" stroke="rgba(255,122,48,0.07)" stroke-width="0.8"/>
+          <path d="M 80,240 L 148,220 L 165,310 L 80,315 Z" fill="rgba(255,122,48,0.03)" stroke="rgba(255,122,48,0.06)" stroke-width="0.8"/>
+          <path d="M 148,220 L 245,225 L 250,300 L 165,310 Z" fill="rgba(255,122,48,0.04)" stroke="rgba(255,122,48,0.07)" stroke-width="0.8"/>
+
+          <!-- ── CITY PINS ── injected by JS below in groups -->
+          <!-- Tier 1 cities (larger pins) -->
+          <g id="city-pins"><!-- JS will populate --></g>
+
+        </svg>
+
+        <!-- Hover Tooltip -->
+        <div class="city-tooltip" id="city-tooltip"></div>
+
+        <!-- Legend -->
+        <div class="map-legend">
+          <div class="legend-dot" style="background:#E0B090;"></div>
+          <span>Low Impact</span>
+          <div class="legend-dot" style="background:#FF9F5A;"></div>
+          <div class="legend-dot" style="background:var(--orange-primary);"></div>
+          <div class="legend-dot" style="background:#E05F1B;"></div>
+          <span>High Impact</span>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: Leaderboard + Activity -->
+      <div class="map-right-panel">
+
+        <!-- Top Cities Leaderboard -->
+        <div class="leaderboard-panel">
+          <div class="panel-heading">🏆 Top Impact Cities</div>
+          <div id="lb-cities-list"><!-- JS renders --></div>
+          <button style="width:100%;margin-top:14px;padding:12px;background:var(--orange-primary);color:#fff;border:none;border-radius:var(--r-sm);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:var(--t);" onmouseover="this.style.background='var(--orange-hover)'" onmouseout="this.style.background='var(--orange-primary)'" onclick="openCityModal('delhi')">View City Insights →</button>
+        </div>
+
+        <!-- Live Activity Feed -->
+        <div class="activity-feed-panel">
+          <div class="panel-heading">⚡ Live Activity</div>
+          <div class="activity-scroll-wrap">
+            <div class="activity-feed-inner" id="activity-feed-inner">
+              <!-- JS renders 2 copies for seamless loop -->
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /map-right-panel -->
+    </div><!-- /map-layout -->
+
+  </div>
+</section>
+
+<!-- ── CITY DETAIL MODAL ───────────────────────────────────── -->
+<div class="city-modal-overlay" id="city-modal-overlay">
+  <div class="city-modal">
+    <div class="modal-hero">
+      <div class="modal-city-info">
+        <h2 id="modal-city-name">Saharanpur Community Hub 📍</h2>
+        <p id="modal-city-sub">Uttar Pradesh &bull; Northern India</p>
+      </div>
+      <button class="modal-close-btn" onclick="closeCityModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats-row" id="modal-stats-row"><!-- JS renders --></div>
+      <div class="modal-section-title">🤝 Active Clubs</div>
+      <div class="modal-clubs" id="modal-clubs"><!-- JS renders --></div>
+      <div class="modal-section-title">🌟 Top Local Mentors</div>
+      <div class="modal-mentors" id="modal-mentors"><!-- JS renders --></div>
+      <div class="modal-section-title">📈 Community Growth — Last 12 Months</div>
+      <div class="growth-chart">
+        <div class="growth-bars" id="growth-bars"><!-- JS renders --></div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;">
+          <span style="font-size:11px;color:var(--text-grey);">Jul '24</span>
+          <span style="font-size:11px;color:var(--text-grey);">Jun '25</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container (reuse from dashboard) -->
+<div id="toast-container" style="position:fixed;top:24px;right:24px;z-index:999;display:flex;flex-direction:column;gap:12px;"></div>
+
+<script src="impact.js"></script>
+</body>
+</html>

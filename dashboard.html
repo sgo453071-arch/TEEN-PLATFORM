@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Helpline Dashboard 📊 - Teens Helpline</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="clubs.css">
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- INTERACTIVE DIALER MODAL OVERLAY -->
+  <div class="dialer-overlay" id="dialer-overlay">
+    <div class="dialer-modal">
+      <div class="dialer-status" id="dialer-status">Calling Support Line...</div>
+      <h3 class="dialer-number" id="dialer-display-num">1-800-442-HOPE</h3>
+      <p class="dialer-title" id="dialer-display-name">National Youth Crisis Helpline</p>
+      
+      <!-- Pulse Rings -->
+      <div class="pulse-container" id="dialer-pulse">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="avatar-ring">📞</div>
+      </div>
+
+      <!-- Call Timer -->
+      <div class="call-timer" id="call-timer">00:00</div>
+
+      <button class="btn btn-hangup" onclick="endSimulatedCall()">Hang Up 📵</button>
+    </div>
+  </div>
+
+  <div class="dashboard-container">
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-logo">Teens Helpline 🧡</div>
+        <nav class="sidebar-nav">
+          <a href="#overview" class="nav-item active" onclick="switchSection('overview')">📊 Overview</a>
+          <a href="#booking" class="nav-item" onclick="switchSection('booking')">📅 Book Session</a>
+          <a href="#doubt-solver" class="nav-item" onclick="switchSection('doubt-solver')">🚀 Doubt Solver</a>
+          <a href="#directory" class="nav-item" onclick="switchSection('directory')">📞 Help Hotlines</a>
+          <a href="#clubs" class="nav-item" onclick="switchSection('clubs')">👥 Community Clubs</a>
+          <a href="impact.html" class="nav-item">🌟 Mentor Spotlight</a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <a href="index.html" class="nav-item back-home">🏠 Back to Home</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WINDOW -->
+    <main class="main-content">
+      <!-- TOP HEADER -->
+      <header class="dashboard-header">
+        <div class="welcome-text">
+          <h1 id="welcome-message">Welcome back, Teen Explorer ✨</h1>
+          <p>Your space to find roadmaps, study help, and clear your head.</p>
+        </div>
+        
+        <!-- Gamified Profile Panel -->
+        <div class="profile-panel-card">
+          <div class="profile-details">
+            <span class="profile-avatar-emoji" id="user-avatar-badge">🦊</span>
+            <div>
+              <h4 id="user-display-name">TeenExplorer</h4>
+              <p id="user-level-badge">Level 3 Companion 🌟</p>
+            </div>
+          </div>
+          <div class="karma-container">
+            <div class="karma-header">
+              <span>Karma Points</span>
+              <strong id="user-karma-badge">120</strong>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 60%;"></div>
+            </div>
+            <span style="font-size: 11px; color: var(--text-grey); display: block; margin-top: 4px; text-align: right;">60 XP to next level</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION: OVERVIEW -->
+      <section id="overview-section" class="section-pane active">
+        <div class="dashboard-grid">
+          <!-- Overview Banner Cards -->
+          <div class="quick-status-card accent-card">
+            <h3>How are you feeling today?</h3>
+            <p>Take a quick mental check-in or schedule a relaxing 1-on-1 talk session.</p>
+            <button class="btn btn-primary" onclick="switchSection('booking')" style="margin-top: 16px;">Book Support Call</button>
+          </div>
+
+          <div class="quick-status-card">
+            <h3>Upcoming Sessions</h3>
+            <div class="sessions-timeline" id="overview-sessions-timeline">
+              <!-- Dynamically populated or default empty state -->
+              <p class="empty-state">No sessions booked yet. Need to talk? Book a slot!</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 32px;">
+          <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 20px;">Quick Shortcuts</h2>
+          <div class="dashboard-grid-three">
+            <div class="shortcut-card" onclick="switchSection('doubt-solver')">
+              <div class="shortcut-icon">📚</div>
+              <h4>Solve a Homework Doubt</h4>
+              <p>Stuck on an assignment? Upload it here for peer solutions.</p>
+            </div>
+            <div class="shortcut-card" onclick="switchSection('booking')">
+              <div class="shortcut-icon">📅</div>
+              <h4>Book Counseling Slot</h4>
+              <p>Connect 1-on-1 with a verified career counselor or peer tutor.</p>
+            </div>
+            <div class="shortcut-card" onclick="switchSection('directory')">
+              <div class="shortcut-icon">📞</div>
+              <h4>Hotline Directory</h4>
+              <p>Need urgent help? Click to call official crisis hotlines.</p>
+            </div>
+            <div class="shortcut-card" onclick="window.location.href='impact.html'">
+              <div class="shortcut-icon">🌟</div>
+              <h4>Mentor Spotlight</h4>
+              <p>Discover inspiring mentors from IIT, AIIMS & BITS and view India-wide impact stats.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: BOOKING WIDGET -->
+      <section id="booking-section" class="section-pane">
+        <div class="dashboard-grid">
+          <!-- Booking Card -->
+          <div class="dashboard-card">
+            <h2 class="card-title">Book a 1-on-1 Session 📅</h2>
+            <p class="card-subtitle">Connect with a tutor, mentor, or counselor. Sessions are anonymous and highly supportive.</p>
+            
+            <form id="session-booking-form" onsubmit="handleSessionSubmit(event)">
+              <div class="form-group">
+                <label for="booking-category">Choose Category</label>
+                <select id="booking-category" required onchange="updateBookingCategoryInfo(this.value)">
+                  <option value="career">🎓 1-on-1 Career Counseling</option>
+                  <option value="stress">🧠 Stress Relief Session</option>
+                  <option value="tuition">📚 Subject Tuition (Maths, Science, Coding)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-date">Choose Date</label>
+                <input type="date" id="booking-date" required>
+              </div>
+
+              <div class="form-group">
+                <label>Available Time Slots</label>
+                <div class="slots-grid" id="slots-grid-container">
+                  <div class="slot-pill" data-slot="10:00 AM" onclick="selectSlot(this)">10:00 AM</div>
+                  <div class="slot-pill" data-slot="11:30 AM" onclick="selectSlot(this)">11:30 AM</div>
+                  <div class="slot-pill" data-slot="02:00 PM" onclick="selectSlot(this)">02:00 PM</div>
+                  <div class="slot-pill" data-slot="04:30 PM" onclick="selectSlot(this)">04:30 PM</div>
+                  <div class="slot-pill" data-slot="06:00 PM" onclick="selectSlot(this)">06:00 PM</div>
+                </div>
+                <input type="hidden" id="selected-timeslot" required>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="booking-submit-btn" style="width: 100%;">
+                <span id="booking-btn-text">Book Session</span>
+                <span class="spinner" id="booking-btn-spinner"></span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Upcoming Booked Sessions -->
+          <div class="dashboard-card">
+            <h2 class="card-title">Your Scheduled Sessions</h2>
+            <p class="card-subtitle">Manage your booked sessions. You can join the room when the session goes active.</p>
+            
+            <div class="booked-sessions-list" id="booked-sessions-container">
+              <!-- Population by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: DOUBT SOLVER -->
+      <section id="doubt-solver-section" class="section-pane">
+        <div class="dashboard-grid">
+          <!-- Input Card -->
+          <div class="dashboard-card">
+            <h2 class="card-title">Doubt Solving Hub 🚀</h2>
+            <p class="card-subtitle">Stuck on a tricky math equation, physics law, or coding bug? Describe it or upload an image to get structured roadmaps.</p>
+            
+            <form id="doubt-solver-form" onsubmit="handleDoubtSubmit(event)">
+              <div class="form-group">
+                <label for="doubt-text">Type Your Question / Problem</label>
+                <textarea id="doubt-text" rows="5" placeholder="e.g. Find the value of x in: 2x + 10 = 26. Explain the steps." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Upload Homework Image (Optional)</label>
+                <div class="upload-zone" id="upload-zone" onclick="triggerFileInput()">
+                  <span style="font-size: 32px; margin-bottom: 8px;">📷</span>
+                  <p id="upload-text">Click or drag image file here (PNG, JPG)</p>
+                  <input type="file" id="doubt-file-input" style="display: none;" accept="image/*" onchange="handleFileSelect(event)">
+                </div>
+                <div class="file-preview-card" id="file-preview-card">
+                  <span id="preview-filename">math_homework.jpg</span>
+                  <button type="button" class="preview-remove" onclick="removeUploadedFile()">Remove</button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="doubt-submit-btn" style="width: 100%;">
+                <span id="doubt-btn-text">Get Answers</span>
+                <span class="spinner" id="doubt-btn-spinner"></span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Answer Solution Output -->
+          <div class="dashboard-card">
+            <h2 class="card-title">Verified Solution Roadmap</h2>
+            <p class="card-subtitle">Step-by-step roadmap resolved by peer guides and subject coordinators.</p>
+            
+            <div id="solution-container">
+              <div class="solution-placeholder">
+                <span>📚</span>
+                <p>Submit a query on the left to see the step-by-step verified peer solution roadmap.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: HOTLINE DIRECTORY -->
+      <section id="directory-section" class="section-pane">
+        <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 8px;">Helpline Directory & Quick Dialer 📞</h2>
+        <p style="color: var(--text-grey); margin-bottom: 32px;">If you are in immediate distress or need crisis support, reach out to these certified services. Click "Call" to open our interactive caller window.</p>
+
+        <div class="dashboard-grid">
+          <!-- Hotline 1 -->
+          <div class="hotline-card">
+            <div class="hotline-icon">🚨</div>
+            <div class="hotline-info">
+              <h3>National Youth Crisis Line</h3>
+              <p class="hotline-phone">1-800-442-4673</p>
+              <p class="hotline-desc">Providing confidential, 24/7 suicide prevention and supportive listening for teens.</p>
+            </div>
+            <button class="btn btn-primary btn-call" onclick="startSimulatedCall('1-800-442-4673', 'National Youth Crisis Line')">Call</button>
+          </div>
+
+          <!-- Hotline 2 -->
+          <div class="hotline-card">
+            <div class="hotline-icon">💬</div>
+            <div class="hotline-info">
+              <h3>Crisis Text Line</h3>
+              <p class="hotline-phone">Text HOME to 741741</p>
+              <p class="hotline-desc">Connect with a real, trained crisis counselor 24/7 over secure text messaging.</p>
+            </div>
+            <button class="btn btn-secondary btn-call" style="pointer-events: none; opacity: 0.6;">Text only</button>
+          </div>
+
+          <!-- Hotline 3 -->
+          <div class="hotline-card">
+            <div class="hotline-icon">🌈</div>
+            <div class="hotline-info">
+              <h3>The Trevor Project</h3>
+              <p class="hotline-phone">1-866-488-7386</p>
+              <p class="hotline-desc">Suicide prevention and mental health support specifically for LGBTQ+ young people.</p>
+            </div>
+            <button class="btn btn-primary btn-call" onclick="startSimulatedCall('1-866-488-7386', 'The Trevor Project')">Call</button>
+          </div>
+
+          <!-- Hotline 4 -->
+          <div class="hotline-card">
+            <div class="hotline-icon">🤝</div>
+            <div class="hotline-info">
+              <h3>Teen Line Support</h3>
+              <p class="hotline-phone">1-310-855-4673</p>
+              <p class="hotline-desc">Peer support hotline operating evenings. Talk to other teens who can relate.</p>
+            </div>
+            <button class="btn btn-primary btn-call" onclick="startSimulatedCall('1-310-855-4673', 'Teen Line Support')">Call</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION: COMMUNITY CLUBS HUB
+      ===================================================== -->
+      <section id="clubs-section" class="section-pane">
+
+        <!-- Section Header -->
+        <div class="clubs-section-header">
+          <div>
+            <h2 class="clubs-section-title">👥 Community Clubs</h2>
+            <p class="clubs-section-sub">Find your people. Learn together. Grow together.</p>
+          </div>
+          <div class="clubs-stats-bar" id="clubs-stats-bar">
+            <div class="clubs-stat-pill">
+              <span class="clubs-stat-num" id="stat-joined">0</span>
+              <span>Joined</span>
+            </div>
+            <div class="clubs-stat-pill">
+              <span class="clubs-stat-num" id="stat-events">0</span>
+              <span>Events</span>
+            </div>
+            <div class="clubs-stat-pill">
+              <span class="clubs-stat-num" id="stat-challenges">0</span>
+              <span>Challenges</span>
+            </div>
+            <div class="clubs-stat-pill accent">
+              <span class="clubs-stat-num" id="stat-karma-clubs">0</span>
+              <span>Karma</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements Strip -->
+        <div class="achievements-strip" id="achievements-strip">
+          <div class="achievement-badge locked" data-badge="first_club" title="First Club Joined">🌱</div>
+          <div class="achievement-badge locked" data-badge="active_member" title="Active Member">🔥</div>
+          <div class="achievement-badge locked" data-badge="event_participant" title="Event Participant">🎯</div>
+          <div class="achievement-badge locked" data-badge="social_butterfly" title="Social Butterfly">💬</div>
+          <div class="achievement-badge locked" data-badge="community_leader" title="Community Leader">🚀</div>
+        </div>
+
+        <!-- Club Cards Grid -->
+        <div class="club-cards-grid" id="club-cards-grid">
+
+          <!-- Coding Club -->
+          <div class="club-card" id="club-coding" data-club-id="coding">
+            <div class="club-card-glow"></div>
+            <div class="club-card-top">
+              <div class="club-emoji-icon" style="background: linear-gradient(135deg,#FFEFE5,#FFD6BF);">💻</div>
+              <div class="club-trending-badge">🔥 Trending</div>
+            </div>
+            <h3 class="club-name">Coding Club</h3>
+            <p class="club-desc">Weekly challenges, peer code reviews, and open-source projects for all skill levels.</p>
+            <div class="club-meta">
+              <span class="club-online"><span class="online-dot"></span> <span class="online-count">34</span> online</span>
+              <span class="club-total">👥 <span class="total-count">1,247</span></span>
+            </div>
+            <button class="club-join-btn" data-club="coding" data-name="Coding Club" data-emoji="💻" onclick="joinClub(this)">Join Club</button>
+          </div>
+
+          <!-- Study Together Club -->
+          <div class="club-card" id="club-study" data-club-id="study">
+            <div class="club-card-glow"></div>
+            <div class="club-card-top">
+              <div class="club-emoji-icon" style="background: linear-gradient(135deg,#E8F5E9,#C8E6C9);">📚</div>
+              <div class="club-trending-badge" style="background:#E8F5E9;color:#2E7D32;">📈 Popular</div>
+            </div>
+            <h3 class="club-name">Study Together</h3>
+            <p class="club-desc">Virtual Pomodoro rooms, accountability partners, and group revision marathons.</p>
+            <div class="club-meta">
+              <span class="club-online"><span class="online-dot"></span> <span class="online-count">21</span> online</span>
+              <span class="club-total">👥 <span class="total-count">892</span></span>
+            </div>
+            <button class="club-join-btn" data-club="study" data-name="Study Together" data-emoji="📚" onclick="joinClub(this)">Join Club</button>
+          </div>
+
+          <!-- Creative Arts Club -->
+          <div class="club-card" id="club-arts" data-club-id="arts">
+            <div class="club-card-glow"></div>
+            <div class="club-card-top">
+              <div class="club-emoji-icon" style="background: linear-gradient(135deg,#FCE4EC,#F8BBD9);">🎨</div>
+              <div class="club-trending-badge" style="background:#FCE4EC;color:#880E4F;">✨ New</div>
+            </div>
+            <h3 class="club-name">Creative Arts</h3>
+            <p class="club-desc">Drawing, graphic design, photography and digital art — express your creativity freely.</p>
+            <div class="club-meta">
+              <span class="club-online"><span class="online-dot"></span> <span class="online-count">18</span> online</span>
+              <span class="club-total">👥 <span class="total-count">634</span></span>
+            </div>
+            <button class="club-join-btn" data-club="arts" data-name="Creative Arts" data-emoji="🎨" onclick="joinClub(this)">Join Club</button>
+          </div>
+
+          <!-- Public Speaking Club -->
+          <div class="club-card" id="club-speaking" data-club-id="speaking">
+            <div class="club-card-glow"></div>
+            <div class="club-card-top">
+              <div class="club-emoji-icon" style="background: linear-gradient(135deg,#E3F2FD,#BBDEFB);">🎤</div>
+              <div class="club-trending-badge" style="background:#E3F2FD;color:#1565C0;">🎯 Active</div>
+            </div>
+            <h3 class="club-name">Public Speaking</h3>
+            <p class="club-desc">Build confidence through debates, presentation practice, and TED-style peer talks.</p>
+            <div class="club-meta">
+              <span class="club-online"><span class="online-dot"></span> <span class="online-count">12</span> online</span>
+              <span class="club-total">👥 <span class="total-count">511</span></span>
+            </div>
+            <button class="club-join-btn" data-club="speaking" data-name="Public Speaking" data-emoji="🎤" onclick="joinClub(this)">Join Club</button>
+          </div>
+
+          <!-- Gaming & Esports Club -->
+          <div class="club-card" id="club-gaming" data-club-id="gaming">
+            <div class="club-card-glow"></div>
+            <div class="club-card-top">
+              <div class="club-emoji-icon" style="background: linear-gradient(135deg,#EDE7F6,#D1C4E9);">🎮</div>
+              <div class="club-trending-badge" style="background:#EDE7F6;color:#4527A0;">🏆 Top</div>
+            </div>
+            <h3 class="club-name">Gaming & Esports</h3>
+            <p class="club-desc">Tournaments, friendly discussions, and team-building activities for all gamers.</p>
+            <div class="club-meta">
+              <span class="club-online"><span class="online-dot"></span> <span class="online-count">47</span> online</span>
+              <span class="club-total">👥 <span class="total-count">1,589</span></span>
+            </div>
+            <button class="club-join-btn" data-club="gaming" data-name="Gaming & Esports" data-emoji="🎮" onclick="joinClub(this)">Join Club</button>
+          </div>
+
+          <!-- Career Explorers Club -->
+          <div class="club-card" id="club-career" data-club-id="career">
+            <div class="club-card-glow"></div>
+            <div class="club-card-top">
+              <div class="club-emoji-icon" style="background: linear-gradient(135deg,#FFF8E1,#FFECB3);">🚀</div>
+              <div class="club-trending-badge" style="background:#FFF8E1;color:#E65100;">⭐ Featured</div>
+            </div>
+            <h3 class="club-name">Career Explorers</h3>
+            <p class="club-desc">Career roadmaps, skill building sessions, and 1-on-1 mentorship with industry guides.</p>
+            <div class="club-meta">
+              <span class="club-online"><span class="online-dot"></span> <span class="online-count">29</span> online</span>
+              <span class="club-total">👥 <span class="total-count">978</span></span>
+            </div>
+            <button class="club-join-btn" data-club="career" data-name="Career Explorers" data-emoji="🚀" onclick="joinClub(this)">Join Club</button>
+          </div>
+
+        </div><!-- /club-cards-grid -->
+
+        <!-- Leaderboard Section -->
+        <div class="clubs-leaderboard-section">
+          <h3 class="clubs-sub-heading">🏆 Community Leaderboard</h3>
+          <div class="leaderboard-table">
+            <div class="lb-header">
+              <span>Rank</span><span>Member</span><span>Karma</span><span>Contributions</span>
+            </div>
+            <div id="leaderboard-rows"><!-- rendered by JS --></div>
+          </div>
+        </div>
+
+      </section><!-- /clubs-section -->
+
+    </main>
+  </div>
+
+  <!-- CONFETTI CANVAS -->
+  <canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;"></canvas>
+
+  <!-- CLUB ROOM MODAL -->
+  <div class="club-room-overlay" id="club-room-overlay">
+    <div class="club-room-modal">
+
+      <!-- Modal Header -->
+      <div class="club-room-header">
+        <div class="club-room-title-group">
+          <span class="club-room-emoji" id="room-emoji">💻</span>
+          <div>
+            <h2 class="club-room-name" id="room-name">Coding Club</h2>
+            <p class="club-room-live"><span class="online-dot"></span> <span id="room-online-count">34</span> members online</p>
+          </div>
+        </div>
+        <button class="club-room-close" onclick="closeClubRoom()">✕</button>
+      </div>
+
+      <!-- Tab navigation inside room -->
+      <div class="room-tabs">
+        <button class="room-tab active" onclick="switchRoomTab('feed', this)">💬 Feed</button>
+        <button class="room-tab" onclick="switchRoomTab('events', this)">📅 Events</button>
+        <button class="room-tab" onclick="switchRoomTab('challenges', this)">⚡ Challenges</button>
+      </div>
+
+      <!-- TAB: FEED -->
+      <div class="room-tab-pane active" id="room-tab-feed">
+        <div class="room-feed" id="room-feed"><!-- messages injected by JS --></div>
+        <form class="room-message-form" onsubmit="postClubMessage(event)">
+          <div class="room-emoji-picker" id="room-emoji-picker">
+            <button type="button" onclick="appendEmojiToInput('❤️')">❤️</button>
+            <button type="button" onclick="appendEmojiToInput('🔥')">🔥</button>
+            <button type="button" onclick="appendEmojiToInput('👏')">👏</button>
+            <button type="button" onclick="appendEmojiToInput('💡')">💡</button>
+            <button type="button" onclick="appendEmojiToInput('😄')">😄</button>
+          </div>
+          <div class="room-input-row">
+            <input type="text" id="room-msg-input" placeholder="Share something with the club..." autocomplete="off">
+            <button type="submit" class="room-send-btn">Send 🧡</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB: EVENTS -->
+      <div class="room-tab-pane" id="room-tab-events">
+        <div class="room-events-list" id="room-events-list"><!-- injected by JS --></div>
+      </div>
+
+      <!-- TAB: CHALLENGES -->
+      <div class="room-tab-pane" id="room-tab-challenges">
+        <div class="room-challenges-list" id="room-challenges-list"><!-- injected by JS --></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+  <script src="clubs.js"></script>
+</body>
+</html>
